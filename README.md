@@ -1,61 +1,94 @@
-# XState example
+# XState + Next.js
 
-This example shows how to integrate XState in Next.js. [Learn more about XState](https://xstate.js.org/).
+Demo local de [XState 5](https://stately.ai/docs/xstate/v5) integrada con Next.js 16 App Router, React 19 y TypeScript 7.
 
-## Deploy your own
+La página conserva el comportamiento del ejemplo original:
 
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example) or preview live with [StackBlitz](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/with-xstate)
+- Contador inicial en `999`, con incremento, decremento y reset.
+- Toggle entre `Off` y `On`.
+- Dos actores independientes gestionados con `useMachine`.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/git/external?repository-url=https://github.com/vercel/next.js/tree/canary/examples/with-xstate&project-name=with-xstate&repository-name=with-xstate)
+## Requisitos
 
-## How to use
+- Node.js `26.14.0`
+- npm `12.2.3`
 
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init) or [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/) to bootstrap the example:
+Las versiones están fijadas en `.nvmrc`, `.node-version` y `package.json`.
 
-```bash
-npx create-next-app --example with-xstate with-xstate-app
-# or
-yarn create next-app --example with-xstate with-xstate-app
-# or
-pnpm create next-app -- --example with-xstate with-xstate-app
-```
-
-### Inspect your machines using `@xstate/inspect`
-
-You could use the inspection tools for XState: ([`@xstate/inspect`](https://xstate.js.org/docs/packages/xstate-inspect)) to debug and visualize your machines in development mode.
-
-#### Install @xstate/inspect
+## Instalación
 
 ```bash
-npm install @xstate/inspect
-# or
-yarn add @xstate/inspect
+nvm install
+nvm use
+npm install
 ```
 
-#### Import it at the top of the project
+Si usas otra versión de Node compatible, puedes ejecutar npm 12 con:
 
-```js
-import { inspect } from '@xstate/inspect'
+```bash
+npx npm@12.2.3 install
 ```
 
-#### Use the inspect method
+## Desarrollo local
 
-Note that for Next.js projects, you should ensure that the inspector code only runs on the client, rather than the server:
-
-```js
-if (typeof window !== 'undefined') {
-  inspect({
-    /* options */
-  })
-}
+```bash
+npm run dev
 ```
 
-### Deploy to Now
+Abre <http://localhost:3000>.
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+## Comandos disponibles
 
-## References
+| Comando                | Descripción                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `npm run dev`          | Servidor de desarrollo de Next.js.                                        |
+| `npm run build`        | Build de producción.                                                      |
+| `npm start`            | Sirve el build de producción.                                             |
+| `npm run typecheck`    | Genera tipos de rutas y ejecuta TypeScript sin emitir archivos.           |
+| `npm run lint`         | Ejecuta Oxlint con reglas de TypeScript, React, Next.js y accesibilidad.  |
+| `npm run format`       | Formatea el proyecto con Oxfmt.                                           |
+| `npm run format:check` | Comprueba el formato sin modificar archivos.                              |
+| `npm test`             | Ejecuta las pruebas unitarias con Vitest.                                 |
+| `npm run test:watch`   | Ejecuta Vitest en modo observador.                                        |
+| `npm run test:e2e`     | Ejecuta Playwright y levanta el servidor de desarrollo en el puerto 3100. |
+| `npm run check`        | Ejecuta formato, lint, tipos, pruebas unitarias y build.                  |
 
-- [xstate](https://github.com/davidkpiano/xstate) repository
-- [@xstate/react](https://xstate.js.org/docs/packages/xstate-react) documentation
-- [@xstate/inspect](https://xstate.js.org/docs/packages/xstate-inspect/#faqs) usage with Next.JS
+Para instalar el navegador de Playwright:
+
+```bash
+npx playwright install chromium
+```
+
+## Estructura
+
+```text
+src/
+  app/
+    layout.tsx          # Layout raíz y metadatos
+    page.tsx            # Ruta principal
+    globals.css         # Estilos base
+    page.module.css     # Estilos de la demo
+  components/
+    counter.tsx         # Contador presentacional
+    toggle.tsx          # Toggle presentacional
+    xstate-demo.tsx     # Integración cliente con useMachine
+  machines/
+    counter-machine.ts  # Máquina tipada del contador
+    toggle-machine.ts   # Máquina tipada del toggle
+tests/                  # Pruebas de máquinas y componentes
+e2e/                    # Pruebas de navegador
+```
+
+## Migración realizada
+
+- Pages Router → App Router.
+- JavaScript → TypeScript estricto.
+- React 17 → React 19.
+- XState 4 → XState 5 con `setup`, `assign` y eventos tipados.
+- Next.js `latest` → versión fijada `16.5.3`.
+- ESLint → Oxlint, compatible con el toolchain actual de TypeScript 7.
+- Se añadieron pruebas unitarias, pruebas E2E, formato automático y documentación reproducible.
+
+## Límites
+
+Esta es una demo de una sola página. No utiliza variables de entorno, backend, persistencia, pagos ni servicios externos.
